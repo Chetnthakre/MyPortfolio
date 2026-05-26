@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Chetan Thakre — ThakreStack</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+
+:root{
+  --bg:#050507;
+  --bg2:#0d0d14;
+
+  --accent:#7c5cff;
+  --accent2:#ff4d8d;
+  --accent3:#4dffb8;
+
+  --text:#f5f7ff;
+  --muted:#8e92b7;
+
+  --card:rgba(20,20,30,0.7);
+
+  --border:rgba(124,92,255,0.2);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+
+  background:
+  radial-gradient(circle at top left, rgba(124,92,255,0.08), transparent 30%),
+  radial-gradient(circle at bottom right, rgba(255,77,141,0.08), transparent 30%),
+  var(--bg);
+
+  color:var(--text);
+
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+
+  z-index:1000;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:1.2rem 3rem;
+
+  background:rgba(5,5,10,0.6);
+
+  backdrop-filter:blur(15px);
+
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+  font-size:1.5rem;
+  font-weight:800;
+  font-family:'Syne',sans-serif;
+
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+  display:flex;
+  gap:2rem;
+}
+
+.nav-links a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:0.9rem;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:white;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+
+  padding:7rem 2rem;
+
+  position:relative;
+}
+
+.hero-content{
+  max-width:900px;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:0.5rem;
+
+  padding:0.6rem 1.3rem;
+
+  border-radius:100px;
+
+  background:rgba(124,92,255,0.1);
+
+  border:1px solid rgba(124,92,255,0.2);
+
+  margin-bottom:2rem;
+
+  color:#b8acff;
+
+  font-size:0.8rem;
+}
+
+.dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--accent3);
+}
+
+.hero h1{
+  font-size:clamp(4rem,9vw,7rem);
+
+  line-height:0.95;
+
+  font-family:'Syne',sans-serif;
+
+  font-weight:800;
+}
+
+.hero h1 span{
+  display:block;
+
+  background:linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent2),
+    var(--accent3)
+  );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero-title{
+  margin-top:1.5rem;
+
+  font-size:1.1rem;
+
+  color:var(--muted);
+}
+
+.hero-title strong{
+  color:var(--accent);
+}
+
+.hero-tagline{
+  margin-top:1.5rem;
+
+  font-size:1.2rem;
+
+  color:#d6d8ea;
+
+  line-height:1.8;
+}
+
+.hero-buttons{
+  margin-top:3rem;
+
+  display:flex;
+  justify-content:center;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:1rem 2rem;
+
+  border-radius:100px;
+
+  text-decoration:none;
+
+  transition:0.3s;
+
+  font-size:0.95rem;
+
+  font-weight:500;
+}
+
+.btn-primary{
+  background:linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent2)
+  );
+
+  color:white;
+
+  box-shadow:0 10px 40px rgba(124,92,255,0.3);
+}
+
+.btn-primary:hover{
+  transform:translateY(-4px);
+}
+
+.btn-outline{
+  border:1px solid var(--border);
+
+  color:white;
+}
+
+.btn-outline:hover{
+  background:rgba(124,92,255,0.08);
+}
+
+/* SECTION */
+
+section{
+  padding:7rem 2rem;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+}
+
+.section-label{
+  color:var(--accent);
+
+  text-transform:uppercase;
+
+  letter-spacing:0.2em;
+
+  font-size:0.8rem;
+
+  margin-bottom:1rem;
+}
+
+.section-title{
+  font-size:clamp(2.5rem,5vw,4rem);
+
+  font-family:'Syne',sans-serif;
+
+  margin-bottom:1rem;
+}
+
+.section-subtitle{
+  color:var(--muted);
+
+  line-height:1.8;
+
+  max-width:700px;
+
+  margin-bottom:4rem;
+}
+
+/* ABOUT */
+
+#about{
+  background:var(--bg2);
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:center;
+}
+
+.about-image{
+  display:flex;
+  justify-content:center;
+}
+
+.circle{
+  width:260px;
+  height:260px;
+
+  border-radius:50%;
+
+  background:linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent2)
+  );
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  font-size:4rem;
+
+  font-family:'Syne',sans-serif;
+
+  font-weight:800;
+
+  box-shadow:0 0 60px rgba(124,92,255,0.35);
+}
+
+.about-text p{
+  color:var(--muted);
+
+  line-height:1.9;
+
+  margin-bottom:1.2rem;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1rem;
+  margin-top:2rem;
+}
+
+.card{
+  background:var(--card);
+
+  border:1px solid var(--border);
+
+  border-radius:20px;
+
+  padding:1.5rem;
+
+  backdrop-filter:blur(10px);
+
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+
+  box-shadow:0 10px 40px rgba(124,92,255,0.15);
+}
+
+.stat-number{
+  font-size:2rem;
+
+  font-family:'Syne',sans-serif;
+
+  font-weight:800;
+
+  background:linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent2)
+  );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.stat-label{
+  margin-top:0.5rem;
+
+  color:var(--muted);
+}
+
+/* SERVICES */
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;
+}
+
+.service-card{
+  background:var(--card);
+
+  border:1px solid var(--border);
+
+  border-radius:24px;
+
+  padding:2rem;
+
+  transition:0.3s;
+}
+
+.service-card:hover{
+  transform:translateY(-8px);
+
+  box-shadow:0 15px 50px rgba(124,92,255,0.18);
+}
+
+.service-icon{
+  font-size:3rem;
+  margin-bottom:1rem;
+}
+
+.service-card h3{
+  font-size:1.4rem;
+
+  margin-bottom:1rem;
+
+  font-family:'Syne',sans-serif;
+}
+
+.service-card p{
+  color:var(--muted);
+
+  line-height:1.8;
+}
+
+/* SKILLS */
+
+#skills{
+  background:var(--bg2);
+}
+
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1rem;
+}
+
+.skill{
+  padding:1rem;
+
+  border-radius:100px;
+
+  border:1px solid var(--border);
+
+  text-align:center;
+
+  background:rgba(255,255,255,0.03);
+
+  transition:0.3s;
+}
+
+.skill:hover{
+  background:linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent2)
+  );
+
+  transform:translateY(-4px);
+}
+
+/* EXPERIENCE */
+
+.timeline{
+  border-left:1px solid rgba(124,92,255,0.2);
+
+  padding-left:2rem;
+}
+
+.exp-card{
+  background:var(--card);
+
+  border:1px solid var(--border);
+
+  border-radius:20px;
+
+  padding:2rem;
+
+  margin-bottom:2rem;
+}
+
+.exp-role{
+  font-size:1.5rem;
+
+  font-family:'Syne',sans-serif;
+}
+
+.exp-company{
+  color:var(--accent);
+
+  margin-top:0.5rem;
+}
+
+.exp-desc{
+  margin-top:1rem;
+
+  color:var(--muted);
+
+  line-height:1.8;
+}
+
+/* CONTACT */
+
+#contact{
+  text-align:center;
+}
+
+.contact-title{
+  font-size:clamp(3rem,6vw,5rem);
+
+  font-family:'Syne',sans-serif;
+}
+
+.contact-subtitle{
+  margin-top:1.5rem;
+
+  color:var(--muted);
+
+  line-height:1.8;
+
+  max-width:700px;
+
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.contact-btns{
+  margin-top:3rem;
+
+  display:flex;
+  justify-content:center;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+
+.social{
+  padding:1rem 2rem;
+
+  border-radius:100px;
+
+  border:1px solid var(--border);
+
+  color:white;
+
+  text-decoration:none;
+
+  transition:0.3s;
+}
+
+.social:hover{
+  background:rgba(124,92,255,0.08);
+
+  transform:translateY(-4px);
+}
+
+/* FOOTER */
+
+footer{
+  padding:2rem;
+
+  text-align:center;
+
+  border-top:1px solid rgba(255,255,255,0.05);
+
+  color:var(--muted);
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  nav{
+    padding:1rem 1.5rem;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .about-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero h1{
+    font-size:4rem;
+  }
+
+}
+
+.circle img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">Ct</div>
+
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#contact">Contact</a>
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="badge">
+<div class="dot"></div>
+Available for Projects & Collaborations
+</div>
+
+<h1>
+Chetan
+<span>Thakre</span>
+</h1>
+
+<p class="hero-title">
+Founder of <strong>ThakreStack</strong> & <strong>Aurazy</strong>
+</p>
+
+<p class="hero-tagline">
+Building digital brands, powerful websites, and internet presence for creators, startups, and offline businesses.
+</p>
+
+<div class="hero-buttons">
+<a href="#contact" class="btn btn-primary">
+Let's Build →
+</a>
+
+<a href="#services" class="btn btn-outline">
+View Services
+</a>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="container">
+
+<p class="section-label">Who I Am</p>
+
+<h2 class="section-title">
+A creator building modern internet businesses.
+</h2>
+
+<p class="section-subtitle">
+I’m Chetan Thakre — founder of ThakreStack and Aurazy. I help businesses, creators, and local brands grow online using websites, branding, content creation, and scalable digital systems.
+</p>
+
+<div class="about-grid">
+
+<div class="about-image">
+
+<div class="circle">
+  <img src="IMG_4621.PNG" alt="Chetan Thakre">
+</div>
+
+
+</div>
+
+<div class="about-text">
+
+<p>
+Started from curiosity and turned it into a mission to help businesses build a strong online identity.
+</p>
+
+<p>
+From website development to content creation and full business setup — I focus on creating systems that actually help brands grow.
+</p>
+
+<div class="stats">
+
+<div class="card">
+<div class="stat-number">20+</div>
+<div class="stat-label">Projects Built</div>
+</div>
+
+<div class="card">
+<div class="stat-number">2</div>
+<div class="stat-label">Brands Running</div>
+</div>
+
+<div class="card">
+<div class="stat-number">24/7</div>
+<div class="stat-label">Learning Mode</div>
+</div>
+
+<div class="card">
+<div class="stat-number">∞</div>
+<div class="stat-label">Vision</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<div class="container">
+
+<p class="section-label">What We Do</p>
+
+<h2 class="section-title">
+Our Services
+</h2>
+
+<p class="section-subtitle">
+ThakreStack helps businesses and creators grow online with modern systems, branding, websites, and digital presence.
+</p>
+
+<div class="services-grid">
+
+<div class="service-card">
+<div class="service-icon">💻</div>
+
+<h3>Website Creation</h3>
+
+<p>
+Complete business and eCommerce websites with payment integration, scalable backend systems, product management, and premium UI/UX.
+</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🚀</div>
+
+<h3>Build Your Brand</h3>
+
+<p>
+From idea to online presence — we help build your identity, website, digital systems, and brand positioning.
+</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🏪</div>
+
+<h3>Offline to Online</h3>
+
+<p>
+Helping offline businesses go online with digital branding, online stores, and nationwide reach.
+</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🎥</div>
+
+<h3>Content Creation</h3>
+
+<p>
+We help creators and founders grow online through content creation, editing, social media branding, and internet positioning.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<div class="container">
+
+<p class="section-label">Tech Stack</p>
+
+<h2 class="section-title">
+Skills & Technologies
+</h2>
+
+<div class="skills-grid">
+
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">React</div>
+<div class="skill">Node.js</div>
+<div class="skill">MongoDB</div>
+<div class="skill">Express</div>
+<div class="skill">Firebase</div>
+<div class="skill">Video Editing</div>
+<div class="skill">Branding</div>
+<div class="skill">UI/UX</div>
+<div class="skill">Content Strategy</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+
+<div class="container">
+
+<p class="section-label">Journey</p>
+
+<h2 class="section-title">
+Experience & Vision
+</h2>
+
+<div class="timeline">
+
+<div class="exp-card">
+
+<div class="exp-role">
+Founder — ThakreStack
+</div>
+
+<div class="exp-company">
+Digital Growth & Brand Launch Agency
+</div>
+
+<div class="exp-desc">
+Helping businesses, creators, and startups build modern online systems through websites, branding, content creation, and digital scaling.
+</div>
+
+</div>
+
+<div class="exp-card">
+
+<div class="exp-role">
+Founder — Aurazy
+</div>
+
+<div class="exp-company">
+Clothing Brand
+</div>
+
+<div class="exp-desc">
+Building a modern fashion brand focused on strong identity, community, and internet culture.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="container">
+
+<p class="section-label">
+Let's Connect
+</p>
+
+<h2 class="contact-title">
+Let's Build Something Crazy.
+</h2>
+
+<p class="contact-subtitle">
+Whether you need a website, branding, content creation, or a complete digital setup — let's work together and create something powerful.
+</p>
+
+<div class="contact-btns">
+
+<a href="https://www.instagram.com/lawofchetn?igsh=ZnQzYTF0c3RiOGIz" class="social">
+Instagram
+</a>
+
+<a href="https://www.linkedin.com/in/chetan-thakre-1a739a292?utm_source=share_via&utm_content=profile&utm_medium=member_ios" class="social">
+LinkedIn
+</a>
+
+<a href="#" class="social">
+GitHub
+</a>
+
+<a href="#" class="social">
+Email
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Chetan Thakre · ThakreStack · Built with Vision 🚀
+</footer>
+
+</body>
+</html>
